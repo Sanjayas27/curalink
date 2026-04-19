@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-void: #020b08;
+  --bg-deep: #051210;
+  --bg-card: #0a1f1a;
+  --bg-card2: #0d2620;
+  --bg-input: #071a15;
+  --emerald: #00c896;
+  --emerald-dim: #00a07a;
+  --emerald-glow: rgba(0,200,150,0.15);
+  --emerald-border: rgba(0,200,150,0.25);
+  --gold: #f0c040;
+  --gold-dim: #c9a030;
+  --gold-glow: rgba(240,192,64,0.12);
+  --sapphire: #4488ff;
+  --rose: #ff6b8a;
+  --text-bright: #e8f5f0;
+  --text-body: #9dbfb5;
+  --text-muted: #4a7060;
+  --border-subtle: rgba(0,200,150,0.1);
+  --border-mid: rgba(0,200,150,0.2);
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Outfit', sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-void);
+  color: var(--text-bright);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--emerald-dim); border-radius: 2px; }
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,200,150,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,150,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridDrift 25s linear infinite;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(0,200,150,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 80%, rgba(68,136,255,0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(240,192,64,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.markdown-content h2 {
+  font-family: var(--font-display);
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--emerald);
+  margin: 1.1rem 0 0.4rem;
+  display: flex; align-items: center; gap: 6px;
+}
+.markdown-content h2::before {
+  content: ''; display: inline-block;
+  width: 3px; height: 14px;
+  background: var(--gold); border-radius: 2px; flex-shrink: 0;
+}
+.markdown-content p { font-size: 0.875rem; line-height: 1.75; color: var(--text-body); margin-bottom: 0.5rem; }
+.markdown-content ul, .markdown-content ol { padding-left: 1.4rem; margin-bottom: 0.6rem; }
+.markdown-content li { font-size: 0.85rem; line-height: 1.65; color: var(--text-body); margin-bottom: 0.2rem; }
+.markdown-content strong { color: var(--emerald); font-weight: 600; }
+.markdown-content em { color: var(--gold-dim); font-style: italic; }
+
+@keyframes gridDrift { 0% { transform: translate(0,0); } 100% { transform: translate(48px,48px); } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes scaleIn { from { opacity:0; transform:scale(0.93); } to { opacity:1; transform:scale(1); } }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(0.8);} }
+@keyframes orbFloat { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-10px) scale(1.04);} }
+@keyframes typingDot { 0%,80%,100%{transform:scale(0.5);opacity:0.3;} 40%{transform:scale(1);opacity:1;} }
+@keyframes slideInRight { from{opacity:0;transform:translateX(24px);} to{opacity:1;transform:translateX(0);} }
+@keyframes slideInLeft { from{opacity:0;transform:translateX(-24px);} to{opacity:1;transform:translateX(0);} }
+@keyframes glowPulse { 0%,100%{box-shadow:0 0 20px rgba(0,200,150,0.2);} 50%{box-shadow:0 0 40px rgba(0,200,150,0.4);} }
+@keyframes borderScan {
+  0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;}
+}
+
+.fade-up { animation: fadeUp 0.45s cubic-bezier(.22,.68,0,1.2) forwards; }
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+.scale-in { animation: scaleIn 0.35s cubic-bezier(.22,.68,0,1.2) forwards; }
