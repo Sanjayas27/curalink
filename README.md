@@ -90,7 +90,7 @@ git push -u origin main
 ```
 
 ### Step 2: Deploy Backend to Render
-1. Go to [render.com](https://render.com) → New → Web Service
+1. Go to [render.com](https://curalink-backend-7tgk.onrender.com) → New → Web Service
 2. Connect your GitHub repo
 3. Set **Root Directory**: `backend`
 4. Set **Build Command**: `npm install`
@@ -102,7 +102,7 @@ git push -u origin main
 7. Deploy → copy the backend URL (e.g., `https://curalink-backend.onrender.com`)
 
 ### Step 3: Deploy Frontend to Vercel
-1. Go to [vercel.com](https://vercel.com) → New Project
+1. Go to [vercel.com](https://curalink-j753.vercel.app/) → New Project
 2. Import your GitHub repo
 3. Set **Root Directory**: `frontend`
 4. Add Environment Variable:
